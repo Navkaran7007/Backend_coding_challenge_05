@@ -1,5 +1,6 @@
 import express, { Express, Request, Response } from "express";
 import moderationRoutes from "./api/v1/routes/moderationRoutes";
+import setupSwagger from "../config/swagger";
 
 const app: Express = express();
 app.use(express.json());
@@ -16,4 +17,5 @@ app.use((req: Request, res: Response): void => {
     res.status(404).json({ message: "Endpoint not found" });
 });
 
+setupSwagger(app);
 export default app;
